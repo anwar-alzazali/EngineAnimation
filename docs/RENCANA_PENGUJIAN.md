@@ -89,3 +89,17 @@ Cabang `tahap-4/kontinuitas-rangka` menambahkan:
 Workflow `.github/workflows/continuity-rig.yml` memakai Blender 5.0.1 yang dipatok dan runner Ubuntu 26.04. Kelulusan workflow hanya membuktikan frame dan laporan berhasil dibuat; bukti visual tetap harus diperiksa untuk menilai celah sendi, clipping, kontak kaki, dan kontinuitas gerak.
 
 **Batas tahap:** ini masih mannequin prototipe. Belum mencakup anatomi produksi, telapak tangan/kaki terperinci, wajah ekspresif, deformasi kulit, atau interaksi objek.
+
+
+## Tahap 5 — eksperimen mesh kontinu berbobot armature
+
+Cabang `tahap-5/mesh-kontinu-berbobot` menguji pendekatan berbeda dari kumpulan silinder dan bola:
+- satu graf 19 titik pusat dan 18 sambungan;
+- Skin Modifier membangun permukaan kontinu dari graf;
+- Subdivision Surface menghaluskan permukaan;
+- Armature Modifier mendeformasi mesh melalui kelompok bobot tulang;
+- lima pose pada frame 1, 7, 13, 19, dan 24 dirender sebagai bukti.
+
+Workflow `.github/workflows/skin-mesh.yml` menggunakan Blender 5.0.1 pada CPU. Artefak harus diperiksa untuk bentuk torso, transisi bahu/pinggul, distorsi di siku/lutut, dan apakah mesh benar-benar mengikuti tulang. Kelulusan CI tidak otomatis meluluskan kualitas bentuk atau bobot deformasi.
+
+**Batas eksperimen:** mesh ini masih pendekatan prosedural kasar. Belum ada tangan, telapak kaki, anatomi otot, wajah, pakaian, atau rig produksi. Bila Skin Modifier menghasilkan distorsi atau bobot yang tidak stabil, hasil harus direvisi sebelum detail karakter ditambahkan.
