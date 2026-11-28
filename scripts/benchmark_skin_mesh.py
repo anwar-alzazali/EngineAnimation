@@ -25,11 +25,13 @@ def argumen():
     return parser.parse_args(nilai)
 
 
+# Pusat graf berada di panggul, bukan di antara kedua kaki. Dengan demikian,
+# tidak ada ruas vertikal dari panggul ke lantai yang terbaca sebagai kaki ketiga.
 # Titik pusat dan sambungan membentuk satu graf tubuh; radius adalah setengah lebar
 # penampang pada sumbu lokal X/Y. Semua koordinat mengikuti ruang lokal armature.
 TITIK = [
-    ("akar", (0.0, 0.0, 0.08), 0.075),
-    ("pinggang", (0.0, 0.0, 0.98), 0.17),
+    ("pusat_panggul", (0.0, 0.0, 0.92), 0.19),
+    ("pinggang", (0.0, 0.0, 1.04), 0.17),
     ("dada", (0.0, 0.0, 1.38), 0.25),
     ("bahu_tengah", (0.0, 0.0, 1.58), 0.19),
     ("leher", (0.0, 0.0, 1.82), 0.085),
@@ -52,8 +54,8 @@ SAMBUNGAN = [
     (0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6),
     (3, 7), (7, 8), (8, 9),
     (3, 10), (10, 11), (11, 12),
-    (1, 13), (13, 14), (14, 15),
-    (1, 16), (16, 17), (17, 18),
+    (0, 13), (13, 14), (14, 15),
+    (0, 16), (16, 17), (17, 18),
 ]
 
 # Setiap ruas diberi kelompok tulang terdekat. Pada titik sambungan, pembobotan
@@ -65,8 +67,8 @@ PEMETAAN = {
     (8, 9): "lengan_bawah_kiri",
     (3, 10): "lengan_atas_kanan", (10, 11): "lengan_atas_kanan",
     (11, 12): "lengan_bawah_kanan",
-    (1, 13): "paha_kiri", (13, 14): "paha_kiri", (14, 15): "betis_kiri",
-    (1, 16): "paha_kanan", (16, 17): "paha_kanan", (17, 18): "betis_kanan",
+    (0, 13): "paha_kiri", (13, 14): "paha_kiri", (14, 15): "betis_kiri",
+    (0, 16): "paha_kanan", (16, 17): "paha_kanan", (17, 18): "betis_kanan",
 }
 
 
