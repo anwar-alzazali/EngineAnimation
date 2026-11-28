@@ -83,7 +83,6 @@ def buat_mesh_kontinu(rig):
     for indeks, (_, _, radius) in enumerate(TITIK):
         skin_data = mesh.skin_vertices[0].data[indeks]
         skin_data.radius = (radius, radius * 0.78)
-        skin_data.use_smooth = True
     mesh.skin_vertices[0].data[0].use_root = True
 
     # Skin menghasilkan permukaan tunggal dari graf; subdivision menghaluskan
