@@ -103,3 +103,14 @@ Cabang `tahap-5/mesh-kontinu-berbobot` menguji pendekatan berbeda dari kumpulan 
 Workflow `.github/workflows/skin-mesh.yml` menggunakan Blender 5.0.1 pada CPU. Artefak harus diperiksa untuk bentuk torso, transisi bahu/pinggul, distorsi di siku/lutut, dan apakah mesh benar-benar mengikuti tulang. Kelulusan CI tidak otomatis meluluskan kualitas bentuk atau bobot deformasi.
 
 **Batas eksperimen:** mesh ini masih pendekatan prosedural kasar. Belum ada tangan, telapak kaki, anatomi otot, wajah, pakaian, atau rig produksi. Bila Skin Modifier menghasilkan distorsi atau bobot yang tidak stabil, hasil harus direvisi sebelum detail karakter ditambahkan.
+
+
+## Tahap 6 — bentuk dasar tangan dan kaki (sedang diuji)
+
+Cabang `tahap-6/bentuk-tangan-kaki` memperluas graf mesh dari 19 menjadi 31 titik dan dari 18 menjadi 30 sambungan:
+- telapak tangan sederhana berbentuk mitten dengan cabang ibu jari dan ujung jari;
+- bentuk kaki dengan punggung kaki, tumit, dan ujung depan;
+- geometri telapak diwariskan ke kelompok bobot lengan bawah atau betis agar mengikuti gerak anggota tubuh;
+- workflow memverifikasi jumlah titik/sambungan dan identitas geometri ekstremitas.
+
+**Batas tahap:** ini baru siluet telapak, bukan jari-jari terpisah yang dapat digerakkan. Belum ada kontrol pergelangan tangan/kaki tersendiri, anatomi detail, atau uji kontak kaki berjalan. Artefak lima pose wajib diperiksa untuk memastikan cabang Skin Modifier tidak menghasilkan tonjolan atau lipatan yang tidak wajar.
