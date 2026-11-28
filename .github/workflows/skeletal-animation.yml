@@ -1,0 +1,56 @@
+name: Uji Kontrak dan Skeletal Animation
+
+on:
+  push:
+    branches:
+      - fondasi/karakter-bersendi
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skeletal-animation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Test kontrak animasi
+        run: |
+          PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_animation_spec.py' -v
+
+  blender-rig:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes blender
+      - name: Render skeletal animation
+        run: |
+          mkdir -p artifacts/rig
+          blender --background --factory-startup --python scripts/benchmark_character_rig.py -- --output-dir artifacts/rig
+      - name: Verify frame sequence and report
+        run: |
+          test -s artifacts/rig/karakter_0001.png
+          test -s artifacts/rig/karakter_0012.png
+          test -s artifacts/rig/karakter_0024.png
+          test -s artifacts/rig/rig-report.json
+          python3 -c "import json; d=json.load(open('artifacts/rig/rig-report.json')); assert d['bone_count'] >= 10; assert len(d['frames']) == 3; print(json.dumps(d, indent=2))"
+      - name: Upload skeletal animation evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: skeletal-animation-evidence
+          path: artifacts/rig/
+          if-no-files-found: error
+          retention-days: 14
