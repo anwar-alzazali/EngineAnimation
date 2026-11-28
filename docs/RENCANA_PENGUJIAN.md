@@ -6,12 +6,14 @@ Membuktikan bahwa backend animasi dapat dipasang, dijalankan, dan menghasilkan f
 
 ## Gerbang 1 — kelayakan runtime
 
-- [ ] Runner Ubuntu GitHub Actions dapat mengunduh dan menjalankan versi Blender yang dipatok.
-- [ ] Blender berjalan dalam mode background.
-- [ ] Scene minimal dapat dibuat melalui Python.
-- [ ] Cycles device disetel ke CPU secara eksplisit.
-- [ ] Satu frame berhasil dirender dan file hasil dapat diverifikasi.
-- [ ] Log menyimpan versi Blender, konfigurasi, durasi, dan status proses.
+- [ ] Runner Ubuntu GitHub Actions menjalankan versi Blender yang dipatok secara eksplisit.
+- [x] Blender berjalan dalam mode background.
+- [x] Scene minimal dapat dibuat melalui Python.
+- [x] Cycles device disetel ke CPU secara eksplisit.
+- [x] Frame berhasil dirender dan file hasil dapat diverifikasi.
+- [x] Log menyimpan versi Blender, konfigurasi, durasi, dan status proses.
+
+Catatan: smoke test awal berhasil menggunakan Blender 5.0.1 dari paket Ubuntu. Versi runtime sudah tercatat, tetapi instalasi belum dipatok ke versi/arsip tertentu; karena itu Gerbang 1 belum sepenuhnya lulus.
 
 ## Gerbang 2 — baseline performa
 
@@ -20,23 +22,25 @@ Uji beberapa ukuran, bukan langsung mengasumsikan 1080x1920:
 - 540x960 untuk uji menengah.
 - 1080x1920 untuk uji target.
 
-Catat:
-- waktu render per frame;
-- total waktu render;
-- penggunaan RAM maksimum jika dapat diukur;
-- ukuran file;
-- kegagalan atau timeout.
+Workflow `.github/workflows/benchmark-matrix.yml` menjalankan ketiganya dengan Cycles CPU dan 8 samples. Catat:
+- waktu render per resolusi;
+- ukuran file PNG;
+- puncak RSS proses Blender (indikator penggunaan memori proses, bukan pengukuran RAM scene yang terisolasi);
+- versi Blender, device, dan konfigurasi render.
 
-Jangan menetapkan target FPS produksi sebelum baseline terukur.
+Gerbang ini baru lulus setelah semua resolusi menghasilkan PNG valid dan laporan benchmark berhasil diunggah. Jangan menetapkan target FPS produksi sebelum baseline terukur.
 
 ## Gerbang 3 — kemampuan animasi
 
-- [ ] Karakter sederhana dengan armature.
-- [ ] Pose pada beberapa frame.
-- [ ] Transisi antarpose.
+- [x] Karakter sederhana dengan armature.
+- [x] Pose pada beberapa frame.
+- [x] Perubahan pose antarframe terbukti secara visual pada prototipe awal.
+- [ ] Transisi pose yang terukur dan bebas patahan sendi.
 - [ ] Gerakan root dan gerakan anggota tubuh.
 - [ ] Kamera tetap dan kamera bergerak.
 - [ ] Render beberapa frame dengan identitas karakter konsisten.
+
+Catatan: bukti awal baru menunjukkan mannequin berbentuk ruas silinder. Ini bukan bukti deformasi anatomi atau kualitas karakter produksi.
 
 ## Gerbang 4 — scene representatif
 
