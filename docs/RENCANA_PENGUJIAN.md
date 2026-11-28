@@ -76,3 +76,16 @@ Setiap adegan harus memeriksa anatomi, kontak, clipping, framing, pencahayaan, d
 Blender ditetapkan sebagai backend utama hanya setelah Gerbang 1 dan baseline Gerbang 2 berhasil. Jika runtime atau performa tidak memenuhi kebutuhan, bandingkan backend lain sebelum membangun fitur karakter secara besar-besaran.
 
 CI tidak boleh mengklaim kualitas visual lulus hanya karena proses render keluar dengan kode 0. Artefak frame harus disimpan untuk pemeriksaan visual.
+
+
+## Tahap 4 — kontinuitas siluet dan siklus gerak (sedang diuji)
+
+Cabang `tahap-4/kontinuitas-rangka` menambahkan:
+- volume badan atas dan kepala untuk mengurangi tampilan ruas silinder terpisah;
+- bola sendi pada bahu, siku, pinggul, dan lutut yang mengikuti tulang terkait;
+- keyframe lengan dan kaki pada lima titik waktu dalam siklus 24 frame;
+- lima frame bukti dan laporan JSON yang memuat versi Blender serta durasi render.
+
+Workflow `.github/workflows/continuity-rig.yml` memakai Blender 5.0.1 yang dipatok dan runner Ubuntu 26.04. Kelulusan workflow hanya membuktikan frame dan laporan berhasil dibuat; bukti visual tetap harus diperiksa untuk menilai celah sendi, clipping, kontak kaki, dan kontinuitas gerak.
+
+**Batas tahap:** ini masih mannequin prototipe. Belum mencakup anatomi produksi, telapak tangan/kaki terperinci, wajah ekspresif, deformasi kulit, atau interaksi objek.
