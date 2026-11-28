@@ -3,7 +3,7 @@ name: Uji Mesh Karakter Kontinu
 on:
   pull_request:
     branches:
-      - tahap-4/kontinuitas-rangka
+      - tahap-4/kontinuitas-rangka\n      - tahap-5/mesh-kontinu-berbobot
   workflow_dispatch:
 
 permissions:
