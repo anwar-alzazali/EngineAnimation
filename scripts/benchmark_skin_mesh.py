@@ -6,11 +6,16 @@ import math
 import os
 import sys
 import time
+import importlib.util
 
 import bpy
 from mathutils import Vector
 
-import benchmark_character_rig as BASE
+SPEC = importlib.util.spec_from_file_location(
+    "benchmark_character_rig", os.path.join(os.path.dirname(__file__), "benchmark_character_rig.py")
+)
+BASE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(BASE)
 
 
 def argumen():
