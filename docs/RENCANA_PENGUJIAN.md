@@ -6,14 +6,14 @@ Membuktikan bahwa backend animasi dapat dipasang, dijalankan, dan menghasilkan f
 
 ## Gerbang 1 — kelayakan runtime
 
-- [ ] Runner Ubuntu GitHub Actions menjalankan versi Blender yang dipatok secara eksplisit.
+- [ ] Runner Ubuntu GitHub Actions menjalankan versi Blender yang dipatok secara eksplisit dan lolos validasi ulang.
 - [x] Blender berjalan dalam mode background.
 - [x] Scene minimal dapat dibuat melalui Python.
 - [x] Cycles device disetel ke CPU secara eksplisit.
 - [x] Frame berhasil dirender dan file hasil dapat diverifikasi.
 - [x] Log menyimpan versi Blender, konfigurasi, durasi, dan status proses.
 
-Catatan: smoke test awal berhasil menggunakan Blender 5.0.1 dari paket Ubuntu. Versi runtime sudah tercatat, tetapi instalasi belum dipatok ke versi/arsip tertentu; karena itu Gerbang 1 belum sepenuhnya lulus.
+Workflow kini dipatok ke runner `ubuntu-26.04` dan paket `blender=5.0.1+dfsg-1ubuntu1`. Validasi versi Blender 5.0.1 dilakukan sebelum render dan pada laporan hasil. Gerbang 1 menunggu satu eksekusi ulang workflow yang sudah dipatok ini.
 
 ## Gerbang 2 — baseline performa
 
@@ -22,13 +22,23 @@ Uji beberapa ukuran, bukan langsung mengasumsikan 1080x1920:
 - 540x960 untuk uji menengah.
 - 1080x1920 untuk uji target.
 
-Workflow `.github/workflows/benchmark-matrix.yml` menjalankan ketiganya dengan Cycles CPU dan 8 samples. Catat:
-- waktu render per resolusi;
-- ukuran file PNG;
-- puncak RSS proses Blender (indikator penggunaan memori proses, bukan pengukuran RAM scene yang terisolasi);
-- versi Blender, device, dan konfigurasi render.
+Workflow `.github/workflows/benchmark-matrix.yml` menjalankan ketiganya dengan Cycles CPU dan 8 samples. Eksekusi awal berhasil pada Blender 5.0.1 dan mengunggah seluruh PNG serta laporan JSON.
 
-Gerbang ini baru lulus setelah semua resolusi menghasilkan PNG valid dan laporan benchmark berhasil diunggah. Jangan menetapkan target FPS produksi sebelum baseline terukur.
+### Hasil baseline awal
+
+| Resolusi | Waktu render | Ukuran PNG |
+|---|---:|---:|
+| 320x568 | 0,594 detik | 146.110 byte |
+| 540x960 | 1,363 detik | 405.716 byte |
+| 1080x1920 | 5,495 detik | 1.548.649 byte |
+
+- Renderer: Blender 5.0.1, Cycles CPU, 8 samples.
+- FPS scene: 24.
+- Puncak RSS proses: 603,89 MB (indikator penggunaan memori proses, bukan RAM scene yang terisolasi).
+- Artefak: `blender-cycles-resolution-matrix`, berisi tiga PNG dan `benchmark-report.json`.
+- Run: https://github.com/anwar-alzazali/EngineAnimation/actions/runs/46112956722
+
+Hasil tersebut merupakan baseline satu kali pada runner GitHub Actions, bukan jaminan waktu render pada semua mesin atau beban produksi. Gerbang 2 lulus untuk keberhasilan render dan verifikasi teknis; pengulangan benchmark setelah runtime dipatok tetap diperlukan untuk memastikan reproduktibilitas. Jangan menetapkan target FPS produksi hanya dari satu sampel benchmark.
 
 ## Gerbang 3 — kemampuan animasi
 
