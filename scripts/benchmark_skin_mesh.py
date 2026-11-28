@@ -97,8 +97,8 @@ def buat_mesh_kontinu(rig):
         nama_tulang = PEMETAAN[(a, b)]
         insiden[a].append(nama_tulang)
         insiden[b].append(nama_tulang)
-    for indeks, nama_bagian in enumerate(insiden):
-        tulang = list(dict.fromkeys(nama_bagian))
+    for indeks, daftar_tulang in insiden.items():
+        tulang = list(dict.fromkeys(daftar_tulang))
         if not tulang:
             tulang = ["akar"]
         bobot = 1.0 / len(tulang)
