@@ -122,17 +122,17 @@ def animasi(rig):
     scene = bpy.context.scene
     scene.frame_start, scene.frame_end = 1, 24
     gerak = [
-        (1, -0.25, 0.25),
+        (1, -0.55, 0.55),
         (7, 0.0, 0.0),
-        (13, 0.25, -0.25),
+        (13, 0.55, -0.55),
         (19, 0.0, 0.0),
-        (24, -0.25, 0.25),
+        (24, -0.55, 0.55),
     ]
     for frame, kiri, kanan in gerak:
         scene.frame_set(frame)
         for nama, sudut in (
-            ("lengan_atas_kiri", -0.32 if frame in (1, 13, 24) else 0.32),
-            ("lengan_atas_kanan", 0.32 if frame in (1, 13, 24) else -0.32),
+            ("lengan_atas_kiri", -0.65 if frame in (1, 13, 24) else 0.65),
+            ("lengan_atas_kanan", 0.65 if frame in (1, 13, 24) else -0.65),
             ("lengan_bawah_kiri", 0.10 if kiri > 0 else -0.05),
             ("lengan_bawah_kanan", 0.10 if kanan > 0 else -0.05),
             ("paha_kiri", kiri), ("paha_kanan", kanan),
@@ -174,6 +174,7 @@ def main():
         "source_vertex_count": len(TITIK),
         "source_edge_count": len(SAMBUNGAN),
         "surface_method": "Skin Modifier + Subdivision + Armature",
+        "pose_test": "ayunan_lengan_0.65_rad_dan_paha_0.55_rad",
         "frames": daftar,
         "elapsed_seconds": round(time.perf_counter() - mulai, 3),
         "status_kualitas": "eksperimen; perlu inspeksi visual dan uji deformasi",
