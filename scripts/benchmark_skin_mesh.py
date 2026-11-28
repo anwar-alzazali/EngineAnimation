@@ -49,6 +49,20 @@ TITIK = [
     ("pinggul_kanan", (0.12, 0.0, 0.91), 0.13),
     ("lutut_kanan", (0.17, 0.0, 0.51), 0.09),
     ("pergelangan_kaki_kanan", (0.19, 0.0, 0.10), 0.065),
+    # Telapak sederhana berbentuk mitten; jari individual belum dimodelkan.
+    ("telapak_kiri", (-0.61, -0.015, 0.82), 0.075),
+    ("ibu_jari_kiri", (-0.72, -0.025, 0.86), 0.045),
+    ("ujung_jari_kiri", (-0.62, -0.025, 0.68), 0.05),
+    ("telapak_kanan", (0.61, -0.015, 0.82), 0.075),
+    ("ibu_jari_kanan", (0.72, -0.025, 0.86), 0.045),
+    ("ujung_jari_kanan", (0.62, -0.025, 0.68), 0.05),
+    # Kaki memiliki tumit dan ujung depan agar tidak berakhir sebagai tabung.
+    ("punggung_kaki_kiri", (-0.19, -0.10, 0.065), 0.075),
+    ("tumit_kiri", (-0.19, 0.075, 0.065), 0.055),
+    ("ujung_kaki_kiri", (-0.19, -0.27, 0.045), 0.045),
+    ("punggung_kaki_kanan", (0.19, -0.10, 0.065), 0.075),
+    ("tumit_kanan", (0.19, 0.075, 0.065), 0.055),
+    ("ujung_kaki_kanan", (0.19, -0.27, 0.045), 0.045),
 ]
 SAMBUNGAN = [
     (0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6),
@@ -56,6 +70,10 @@ SAMBUNGAN = [
     (3, 10), (10, 11), (11, 12),
     (0, 13), (13, 14), (14, 15),
     (0, 16), (16, 17), (17, 18),
+    (9, 19), (19, 20), (19, 21),
+    (12, 22), (22, 23), (22, 24),
+    (15, 25), (25, 26), (25, 27),
+    (18, 28), (28, 29), (28, 30),
 ]
 
 # Setiap ruas diberi kelompok tulang terdekat. Pada titik sambungan, pembobotan
@@ -69,6 +87,10 @@ PEMETAAN = {
     (11, 12): "lengan_bawah_kanan",
     (0, 13): "paha_kiri", (13, 14): "paha_kiri", (14, 15): "betis_kiri",
     (0, 16): "paha_kanan", (16, 17): "paha_kanan", (17, 18): "betis_kanan",
+    (9, 19): "lengan_bawah_kiri", (19, 20): "lengan_bawah_kiri", (19, 21): "lengan_bawah_kiri",
+    (12, 22): "lengan_bawah_kanan", (22, 23): "lengan_bawah_kanan", (22, 24): "lengan_bawah_kanan",
+    (15, 25): "betis_kiri", (25, 26): "betis_kiri", (25, 27): "betis_kiri",
+    (18, 28): "betis_kanan", (28, 29): "betis_kanan", (28, 30): "betis_kanan",
 }
 
 
@@ -179,7 +201,7 @@ def main():
         "fps": scene.render.fps,
         "frame_count": len(daftar),
         "bone_count": len(rig.data.bones),
-        "source_vertex_count": len(TITIK),
+        "source_vertex_count": len(TITIK),\n        "extremitas": "telapak_mitten_dan_kaki_dengan_tumit_ujung",
         "source_edge_count": len(SAMBUNGAN),
         "surface_method": "Skin Modifier + Subdivision + Armature",
         "pose_test": "tekukan_sumbu_x_lokal_lengan_0.65_rad_dan_paha_0.55_rad",

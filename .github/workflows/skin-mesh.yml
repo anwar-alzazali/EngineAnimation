@@ -3,7 +3,7 @@ name: Uji Mesh Karakter Kontinu
 on:
   pull_request:
     branches:
-      - tahap-4/kontinuitas-rangka
+      - tahap-4/kontinuitas-rangka\n      - tahap-5/mesh-kontinu-berbobot
   workflow_dispatch:
 
 permissions:
@@ -38,9 +38,9 @@ jobs:
           report = json.loads((root / "mesh-report.json").read_text())
           assert report["blender_version"].startswith("5.0.1")
           assert report["frame_count"] == 5
-          assert report["surface_method"] == "Skin Modifier + Subdivision + Armature"
-          assert report["source_vertex_count"] == 19
-          assert report["source_edge_count"] == 18
+          assert report["surface_method"] == "Skin Modifier + Subdivision + Armature"\n          assert report["extremitas"] == "telapak_mitten_dan_kaki_dengan_tumit_ujung"
+          assert report["source_vertex_count"] == 31
+          assert report["source_edge_count"] == 30
           for frame in (1, 7, 13, 19, 24):
               path = root / f"mesh_kontinu_{frame:04d}.png"
               assert path.is_file() and path.stat().st_size > 0, path
