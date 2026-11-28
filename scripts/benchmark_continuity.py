@@ -83,10 +83,8 @@ def animasikan_siklus(rig):
             tulang.rotation_mode = "XYZ"
             tulang.rotation_euler[1] = sudut
             tulang.keyframe_insert(data_path="rotation_euler", frame=frame, group="Gerak")
-    if rig.animation_data and rig.animation_data.action:
-        for fcurve in rig.animation_data.action.fcurves:
-            for key in fcurve.keyframe_points:
-                key.interpolation = "BEZIER"
+    # Blender 5 menggunakan Action Slots; interpolasi default keyframe sudah BEZIER.
+    # Hindari mengakses Action.fcurves yang tidak lagi tersedia pada API baru.
 
 
 def main():
