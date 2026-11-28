@@ -145,6 +145,8 @@ def setup_scene(output_dir):
     scene.render.resolution_y = 568
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
+    if scene.world is None:
+        scene.world = bpy.data.worlds.new("Dunia_Render")
     scene.world.color = (0.08, 0.08, 0.08)
 
     bpy.ops.mesh.primitive_plane_add(size=8, location=(0, 0, -0.03))
