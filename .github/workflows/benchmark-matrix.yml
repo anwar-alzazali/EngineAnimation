@@ -1,0 +1,65 @@
+name: Benchmark Matriks Resolusi Blender Cycles CPU
+
+on:
+  push:
+    branches:
+      - tahap-3/baseline-resolusi-render
+  pull_request:
+    branches:
+      - fondasi/karakter-bersendi
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: benchmark-matrix-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render-matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Pasang Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes blender
+
+      - name: Catat versi runtime
+        run: blender --version
+
+      - name: Render tiga resolusi pada Cycles CPU
+        run: |
+          mkdir -p artifacts/benchmark
+          blender --background --factory-startup --python scripts/benchmark_cycles_matrix.py -- --output-dir artifacts/benchmark
+
+      - name: Verifikasi seluruh hasil
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          folder = Path("artifacts/benchmark")
+          laporan = json.loads((folder / "benchmark-report.json").read_text())
+          wajib = {(320, 568), (540, 960), (1080, 1920)}
+          aktual = {tuple(item["resolution"]) for item in laporan["results"]}
+          assert aktual == wajib, f"Resolusi tidak lengkap: {aktual}"
+          assert laporan["device"] == "CPU"
+          for item in laporan["results"]:
+              berkas = folder / item["output"]
+              assert berkas.is_file() and berkas.stat().st_size > 0, berkas
+              assert item["render_seconds"] > 0
+          print(json.dumps(laporan, indent=2))
+          PY
+
+      - name: Unggah bukti benchmark
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-cycles-resolution-matrix
+          path: artifacts/benchmark/
+          if-no-files-found: error
+          retention-days: 14
