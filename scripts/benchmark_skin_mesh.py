@@ -141,7 +141,7 @@ def animasi(rig):
         ):
             bone = rig.pose.bones[nama]
             bone.rotation_mode = "XYZ"
-            bone.rotation_euler[1] = sudut
+            bone.rotation_euler[0] = sudut
             bone.keyframe_insert(data_path="rotation_euler", frame=frame, group="Siklus_Gerak")
 
 
@@ -155,8 +155,16 @@ def main():
     os.makedirs(args.output_dir, exist_ok=True)
     mulai = time.perf_counter()
     daftar = []
+    # Pastikan pose memang berubah sebelum frame diserahkan ke renderer.
+    # Sumbu X lokal dipakai untuk menekuk anggota gerak, bukan memuntirnya.
+    pose_terukur = {}
     for frame in (1, 7, 13, 19, 24):
         scene.frame_set(frame)
+        bpy.context.view_layer.update()
+        pose_terukur[frame] = {
+            nama: tuple(round(float(v), 5) for v in rig.pose.bones[nama].matrix_basis.to_euler())
+            for nama in ("lengan_atas_kiri", "lengan_atas_kanan", "paha_kiri", "paha_kanan")
+        }
         nama = f"mesh_kontinu_{frame:04d}.png"
         path = os.path.join(args.output_dir, nama)
         scene.render.filepath = path
@@ -174,7 +182,8 @@ def main():
         "source_vertex_count": len(TITIK),
         "source_edge_count": len(SAMBUNGAN),
         "surface_method": "Skin Modifier + Subdivision + Armature",
-        "pose_test": "ayunan_lengan_0.65_rad_dan_paha_0.55_rad",
+        "pose_test": "tekukan_sumbu_x_lokal_lengan_0.65_rad_dan_paha_0.55_rad",
+        "pose_per_frame": pose_terukur,
         "frames": daftar,
         "elapsed_seconds": round(time.perf_counter() - mulai, 3),
         "status_kualitas": "eksperimen; perlu inspeksi visual dan uji deformasi",
