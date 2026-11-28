@@ -14,20 +14,21 @@ permissions:
 
 concurrency:
   group: benchmark-matrix-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   render-matrix:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Pasang Blender
+      - name: Pasang Blender versi tetap
         run: |
           sudo apt-get update
-          sudo apt-get install --yes blender
+          sudo apt-get install --yes blender=5.0.1+dfsg-1ubuntu1
+          blender --version | head -n 1 | grep -Fx "Blender 5.0.1"
 
       - name: Catat versi runtime
         run: blender --version
@@ -48,6 +49,7 @@ jobs:
           wajib = {(320, 568), (540, 960), (1080, 1920)}
           aktual = {tuple(item["resolution"]) for item in laporan["results"]}
           assert aktual == wajib, f"Resolusi tidak lengkap: {aktual}"
+          assert laporan["blender_version"] == "5.0.1", laporan["blender_version"]
           assert laporan["device"] == "CPU"
           for item in laporan["results"]:
               berkas = folder / item["output"]
