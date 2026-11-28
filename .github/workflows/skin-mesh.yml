@@ -1,0 +1,55 @@
+name: Uji Mesh Karakter Kontinu
+
+on:
+  pull_request:
+    branches:
+      - tahap-4/kontinuitas-rangka
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skin-mesh-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  skin-mesh-render:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Pasang Blender versi tetap
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes blender=5.0.1+dfsg-1ubuntu1
+          blender --version | head -n 1 | grep -F "Blender 5.0.1"
+      - name: Render eksperimen mesh kontinu
+        run: |
+          mkdir -p artifacts/skin-mesh
+          blender --background --factory-startup --python scripts/benchmark_skin_mesh.py -- --output-dir artifacts/skin-mesh
+      - name: Verifikasi frame dan laporan
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("artifacts/skin-mesh")
+          report = json.loads((root / "mesh-report.json").read_text())
+          assert report["blender_version"].startswith("5.0.1")
+          assert report["frame_count"] == 5
+          assert report["surface_method"] == "Skin Modifier + Subdivision + Armature"
+          assert report["source_vertex_count"] == 19
+          assert report["source_edge_count"] == 18
+          for frame in (1, 7, 13, 19, 24):
+              path = root / f"mesh_kontinu_{frame:04d}.png"
+              assert path.is_file() and path.stat().st_size > 0, path
+          print(json.dumps(report, indent=2, ensure_ascii=False))
+          PY
+      - name: Unggah bukti visual
+        uses: actions/upload-artifact@v4
+        with:
+          name: skin-mesh-evidence
+          path: artifacts/skin-mesh/
+          if-no-files-found: error
+          retention-days: 14
