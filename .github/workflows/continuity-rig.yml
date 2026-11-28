@@ -1,0 +1,53 @@
+name: Uji Kontinuitas Rangka Karakter
+
+on:
+  pull_request:
+    branches:
+      - tahap-3/baseline-resolusi-render
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: continuity-rig-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  continuity-render:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Pasang Blender versi tetap
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes blender=5.0.1+dfsg-1ubuntu1
+          blender --version | head -n 1 | grep -F "Blender 5.0.1"
+      - name: Render bukti kontinuitas
+        run: |
+          mkdir -p artifacts/continuity
+          blender --background --factory-startup --python scripts/benchmark_continuity.py -- --output-dir artifacts/continuity
+      - name: Verifikasi frame dan laporan
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("artifacts/continuity")
+          report = json.loads((root / "continuity-report.json").read_text())
+          assert report["blender_version"].startswith("5.0.1")
+          assert report["frame_count"] == 5
+          assert report["bone_count"] >= 10
+          for frame in (1, 7, 13, 19, 24):
+              path = root / f"kontinuitas_{frame:04d}.png"
+              assert path.is_file() and path.stat().st_size > 0, path
+          print(json.dumps(report, indent=2, ensure_ascii=False))
+          PY
+      - name: Unggah bukti visual
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuity-rig-evidence
+          path: artifacts/continuity/
+          if-no-files-found: error
+          retention-days: 14
