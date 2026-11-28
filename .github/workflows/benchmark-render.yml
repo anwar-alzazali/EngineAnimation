@@ -1,0 +1,53 @@
+name: Benchmark Blender Cycles CPU
+
+on:
+  push:
+    branches:
+      - fondasi/arsitektur-awal
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: benchmark-render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cycles-cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes blender ffmpeg
+
+      - name: Record runtime versions
+        run: |
+          blender --version
+          ffmpeg -version | head -n 2
+
+      - name: Render smoke-test scene on CPU
+        run: |
+          mkdir -p artifacts
+          blender --background --factory-startup --python scripts/benchmark_cycles_cpu.py -- --output artifacts/benchmark.png
+
+      - name: Verify rendered image
+        run: |
+          test -s artifacts/benchmark.png
+          file artifacts/benchmark.png
+
+      - name: Upload render evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-cycles-cpu-benchmark
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 14
